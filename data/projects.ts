@@ -16,6 +16,7 @@ export type Project = {
   year: string;
   image: string;
   imageAspectRatio?: number;
+  galleryFit?: "contain";
   alt: string;
   color: string;
   description: string;
@@ -56,7 +57,7 @@ const selectedIds = [
   "chinhuei",
   "acbs-commercial",
   "vinamilk",
-  "ananas",
+  "bvbank-commercial",
   "xe-tot",
   "yen-thien-viet",
 ];

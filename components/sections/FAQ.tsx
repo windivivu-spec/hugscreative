@@ -23,16 +23,23 @@ const items = [
   ],
   ["Where is event photography available?", site.photographyCoverage],
 ];
-export default function FAQ() {
+export default function FAQ({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   return (
-    <section className="faq-section" id="faq" aria-labelledby="faq-heading">
+    <section
+      className={`faq-section ${standalone ? "faq-standalone" : "home-faq"}`}
+      id="faq"
+      aria-labelledby="faq-heading"
+    >
       <div>
-        <SectionLabel index="04">A LITTLE CLARITY BEFORE WE START</SectionLabel>
-        <h2 id="faq-heading">
-          <em>Good</em>
-          <br />
-          questions.
-        </h2>
+        {!standalone && (
+          <SectionLabel index="05">
+            A LITTLE CLARITY BEFORE WE START
+          </SectionLabel>
+        )}
+        <Heading id="faq-heading">
+          <em>Good</em> <br /> questions.
+        </Heading>
       </div>
       <div className="faq-list">
         {items.map(([q, a]) => (

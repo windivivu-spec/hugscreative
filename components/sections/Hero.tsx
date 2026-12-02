@@ -11,7 +11,7 @@ export default function Hero() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
         gsap.to(".hero-image", {
           yPercent: 16,
@@ -37,14 +37,18 @@ export default function Hero() {
       aria-labelledby="hero-heading"
     >
       <div className="hero-image">
-        <Image
-          src="/media/previews/hero-poster.jpg"
-          alt="HUGs Creative showreel"
-          fill
-          priority
-          sizes="100vw"
-          quality={90}
-        />
+        <picture className="hero-poster">
+          <source media="(max-width: 767px)" srcSet="/media/previews/hero-poster-mobile.webp" />
+          <Image
+            src="/media/previews/hero-poster.jpg"
+            alt="HUGs Creative showreel"
+            fill
+            fetchPriority="high"
+            loading="eager"
+            sizes="100vw"
+            quality={90}
+          />
+        </picture>
         <VideoPreview
           src="/media/Video/HUGs_Hero_OptionA_v2_Desktop_web.webm"
           mobileSrc="/media/Video/HUGs_Hero_OptionA_v2_Mobile_web.webm"

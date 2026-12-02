@@ -26,8 +26,8 @@ export function groupProjectsByYear(collection: Project[]) {
 const featured = [
   "kem-trang-tien",
   "vinamilk",
-  "ananas",
-  "fairy-farm",
+  "bonpas",
+  "gennest",
   "acb-commercial",
   "bvbank-commercial",
   "acb-calendar-2026",

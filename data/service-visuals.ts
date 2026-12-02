@@ -43,10 +43,10 @@ export const serviceVisuals: ServiceVisual[][] = [
   [
     visual("kem-trang-tien"),
     visual("vinamilk"),
+    visual("bonpas"),
     visual("yen-thien-viet"),
-    visual("ananas"),
-    visual("fairy-farm"),
-    visual("raw-nest"),
+    visual("gennest"),
+    visual("bonpas", "/media/Picture%20/BonPas/5.webp"),
   ],
   [
     visual("golden-angel-illustration"),

@@ -12,7 +12,7 @@ const exploreLinks = [
   { label: "Full Archive", href: "/work/archive" },
   { label: "Social Media Cases", href: "/work/social-media" },
   { label: "How We Work", href: "#about" },
-  { label: "Common Questions", href: "#faq" },
+  { label: "Common Questions", href: "/faq" },
 ] as const;
 
 function formatDaNangTime() {
@@ -69,6 +69,7 @@ export default function ContactFooter({
     getServerDaNangTimeSnapshot,
   );
   const [copied, setCopied] = useState(false);
+  const [openFooterMenu, setOpenFooterMenu] = useState<"disciplines" | "directory" | null>(null);
   const copyTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -97,7 +98,7 @@ export default function ContactFooter({
         aria-labelledby="contact-heading"
       >
         <div className="contact-top">
-          <SectionLabel index="05">THE NEXT CHAPTER STARTS HERE</SectionLabel>
+          <SectionLabel index="06" mobileIndex="05">THE NEXT CHAPTER STARTS HERE</SectionLabel>
           <span className="contact-status">
             <span className="status-dot" /> OPEN TO NEW POSSIBILITIES
           </span>
@@ -126,49 +127,26 @@ export default function ContactFooter({
               {site.contactEmail}
             </a>
           )}
-          <a href="#faq" className="text-link">
-            Before we start: your questions, answered <Arrow />
-          </a>
+          <Link href="/faq" className="text-link">
+            Common questions <Arrow />
+          </Link>
         </div>
       </section>
       <footer className="site-footer" aria-label="Footer">
         <div className="site-footer-inner">
           <div className="footer-grid">
-            <div className="footer-brand">
-              <a
-                className="wordmark"
-                href="#home"
-                aria-label="HUGs Creative home"
-              >
-                <img
-                  src="/hugs%20creative%20logo.png?v=3"
-                  alt="HUGs Creative"
-                  width="1322"
-                  height="490"
-                />
-              </a>
-              <p className="footer-manifesto">
-                Creative production for brands and agencies — design, video,
-                websites, social content, and event photography with one
-                dedicated project lead.
-              </p>
-              <div className="footer-studio-meta">
-                <span className="status-dot" aria-hidden="true" />
-                <span>DA NANG, VN</span>
-                {daNangTime && (
-                  <>
-                    <span className="footer-meta-sep" aria-hidden="true">
-                      /
-                    </span>
-                    <time className="footer-clock">{daNangTime} UTC+7</time>
-                  </>
-                )}
-              </div>
-            </div>
-
-            <nav className="footer-col" aria-label="Disciplines">
+            <nav className="footer-col footer-navigation" aria-label="Disciplines">
               <p className="footer-heading">DISCIPLINES</p>
-              <ul className="footer-list">
+              <button
+                type="button"
+                className="footer-heading footer-menu-toggle"
+                aria-expanded={openFooterMenu === "disciplines"}
+                aria-controls="footer-disciplines"
+                onClick={() => setOpenFooterMenu(openFooterMenu === "disciplines" ? null : "disciplines")}
+              >
+                Disciplines <Arrow direction="down" />
+              </button>
+              <ul className="footer-list" id="footer-disciplines">
                 {services.map((service) => (
                   <li key={service.slug}>
                     <Link href={service.workHref || `/work#${service.slug}`}>
@@ -180,9 +158,18 @@ export default function ContactFooter({
               </ul>
             </nav>
 
-            <nav className="footer-col" aria-label="Studio directory">
+            <nav className="footer-col footer-navigation" aria-label="Studio directory">
               <p className="footer-heading">DIRECTORY</p>
-              <ul className="footer-list">
+              <button
+                type="button"
+                className="footer-heading footer-menu-toggle"
+                aria-expanded={openFooterMenu === "directory"}
+                aria-controls="footer-directory"
+                onClick={() => setOpenFooterMenu(openFooterMenu === "directory" ? null : "directory")}
+              >
+                Directory <Arrow direction="down" />
+              </button>
+              <ul className="footer-list" id="footer-directory">
                 {exploreLinks.map((item) => (
                   <li key={item.href}>
                     {item.href.startsWith("#") ? (
@@ -260,6 +247,38 @@ export default function ContactFooter({
                 </div>
               )}
             </div>
+            <div className="footer-brand">
+              <a
+                className="wordmark"
+                href="#home"
+                aria-label="HUGs Creative home"
+              >
+                <img
+                  src="/hugs%20creative%20logo.png?v=3"
+                  alt="HUGs Creative"
+                  width="1322"
+                  height="490"
+                />
+              </a>
+              <p className="footer-manifesto">
+                Creative production for brands and agencies — design, video,
+                websites, social content, and event photography with one
+                dedicated project lead.
+              </p>
+              <div className="footer-studio-meta">
+                <span className="status-dot" aria-hidden="true" />
+                <span>DA NANG, VN</span>
+                {daNangTime && (
+                  <>
+                    <span className="footer-meta-sep" aria-hidden="true">
+                      /
+                    </span>
+                    <time className="footer-clock">{daNangTime} UTC+7</time>
+                  </>
+                )}
+              </div>
+            </div>
+
           </div>
 
           <div className="footer-bottom">

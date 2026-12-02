@@ -41,6 +41,11 @@ export default function AboutProcess() {
             dedicated project lead coordinates the right specialists, feedback,
             and delivery.
           </p>
+          <p className="about-mobile-story">
+            A Da Nang creative studio with over six years of experience,
+            bringing together design, video, web and photography for brands
+            and agencies.
+          </p>
           <span className="about-location">
             BASED IN DA NANG / COLLABORATING REMOTELY
           </span>
@@ -64,18 +69,18 @@ export default function AboutProcess() {
             <div>
               <h4>Share your brief.</h4>
               <p>
-                Your goals, audience, deliverables, timeline, and available
-                assets.
+                <span className="process-full-copy">Your goals, audience, deliverables, timeline, and available assets.</span>
+                <span className="process-mobile-copy">Tell us your goals and timeline.</span>
               </p>
             </div>
           </li>
           <li>
             <span className="process-step-number">02</span>
             <div>
-              <h4>Agree on the scope.</h4>
+              <h4><span className="process-full-copy">Agree on the scope.</span><span className="process-mobile-copy">Define scope.</span></h4>
               <p>
-                Deliverables, quote, schedule, and revision rounds agreed before
-                we begin.
+                <span className="process-full-copy">Deliverables, quote, schedule, and revision rounds agreed before we begin.</span>
+                <span className="process-mobile-copy">Agree on deliverables, timing and quote.</span>
               </p>
             </div>
           </li>
@@ -84,8 +89,8 @@ export default function AboutProcess() {
             <div>
               <h4>Create, review &amp; deliver.</h4>
               <p>
-                We coordinate production, refine with your feedback, and deliver
-                the final files.
+                <span className="process-full-copy">We coordinate production, refine with your feedback, and deliver the final files.</span>
+                <span className="process-mobile-copy">We create, refine and deliver.</span>
               </p>
             </div>
           </li>

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import VideoPreview from "./VideoPreview";
 import Image from "next/image";
 import type { Service } from "@/data/services";
@@ -21,7 +21,7 @@ export default function FloatingMediaCard({
   onOpen: (origin: DOMRect, ratio: number, thumbnail?: string) => void;
 }) {
   const [hovered, setHovered] = useState(false);
-  const [ratio, setRatio] = useState<string>();
+  const [ratio, setRatio] = useState(1.5);
   const previewSrc = autoplaySrc ?? (hovered ? media.preview : undefined);
   return (
     <button
@@ -38,7 +38,7 @@ export default function FloatingMediaCard({
           image?.currentSrc,
         );
       }}
-      style={media.image ? { aspectRatio: ratio ?? "3 / 2" } : undefined}
+      style={media.image ? { aspectRatio: ratio, "--service-media-ratio": ratio } as CSSProperties : undefined}
       onPointerEnter={(event) => {
         if (event.pointerType !== "touch") setHovered(true);
       }}
@@ -50,11 +50,11 @@ export default function FloatingMediaCard({
           src={media.image}
           alt={media.alt || ""}
           fill
-          sizes="(max-width: 500px) 68vw, (max-width: 1000px) 340px, 23vw"
+          sizes="(max-width: 767px) 50vw, (max-width: 1000px) 340px, 23vw"
           onLoad={(event) => {
             const { naturalWidth, naturalHeight } = event.currentTarget;
             if (naturalWidth && naturalHeight)
-              setRatio(`${naturalWidth} / ${naturalHeight}`);
+              setRatio(naturalWidth / naturalHeight);
           }}
         />
       ) : media.kind === "calendar" ? (

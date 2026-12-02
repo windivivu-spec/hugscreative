@@ -6,6 +6,7 @@ import RotundaPortfolio from "@/components/sections/RotundaPortfolio";
 import AboutProcess from "@/components/sections/AboutProcess";
 import ServiceScope from "@/components/sections/ServiceScope";
 import FAQ from "@/components/sections/FAQ";
+import RecentWork from "@/components/sections/RecentWork";
 import ContactFooter from "@/components/sections/ContactFooter";
 import ProjectDetail from "@/components/ui/ProjectDetail";
 import ContactDialog from "@/components/ui/ContactDialog";
@@ -46,6 +47,7 @@ export default function Home() {
         />
         <ServiceScope onContact={openContact} warmPreviews={warmServicePreviews} />
         <AboutProcess />
+        <RecentWork />
         <FAQ />
         <ContactFooter onContact={() => openContact()} />
       </main>

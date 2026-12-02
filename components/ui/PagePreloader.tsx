@@ -212,7 +212,10 @@ export default function PagePreloader({ onStart }: { onStart?: () => void }) {
     // preload; starting a second video and full-size image decodes caused work
     // to compete with the first animation frames.
     const images: HTMLImageElement[] = [];
-    const assets = ["/hug.png", HERO_POSTER].map(
+    const heroPoster = window.matchMedia("(max-width: 767px)").matches
+      ? "/media/previews/hero-poster-mobile.webp"
+      : HERO_POSTER;
+    const assets = ["/hug.png", heroPoster].map(
       (src) =>
         new Promise<void>((resolve) => {
           const image = new window.Image();

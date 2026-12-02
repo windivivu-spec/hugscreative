@@ -32,10 +32,12 @@ export function ProjectStory({ project }: { project: Project }) {
       {project.overview && (
         <article>
           <h2 className="eyebrow">THE PROJECT</h2>
-          <p>{project.overview}</p>
+          {project.overview.split("\n\n").map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </article>
       )}
-      {project.demo && (
+      {project.demo && project.role && (
         <article>
           <h2 className="eyebrow">
             {selection ? "CREATIVE DIRECTION" : "OUR ROLE / VISUAL STUDY"}
@@ -86,7 +88,7 @@ export function ProjectGallery({ project }: { project: Project }) {
     <div className={`detail-gallery${project.demo ? "" : " showcase-gallery"}`}>
       {project.gallery.map((src, i) => (
         <figure key={src}>
-          <div className="gallery-image">
+          <div className="gallery-image" style={project.galleryFit === "contain" && project.imageAspectRatio ? { aspectRatio: project.imageAspectRatio } : undefined}>
             <Image
               src={src}
               alt={
@@ -104,6 +106,7 @@ export function ProjectGallery({ project }: { project: Project }) {
               }
               style={{
                 objectFit:
+                  project.galleryFit === "contain" ||
                   project.projectType === "photography" ||
                   project.projectType === "website"
                     ? "contain"

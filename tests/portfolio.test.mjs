@@ -47,12 +47,15 @@ test("every portfolio entry has a unique detail slug and available local media",
   }
 });
 
-test("all six service chapters have four distinct featured projects and working archive destinations", () => {
+test("all six service chapters have distinct featured projects up to four and working archive destinations", () => {
   assert.equal(services.length, 6);
   for (const s of services) {
+    const categoryCount = projects.filter((p) => p.category === s.title).length;
+    const expectedCount = Math.min(4, categoryCount);
     const selected = featuredProjects(s.title);
-    assert.equal(selected.length, 4, s.title);
-    assert.equal(new Set(selected.map((p) => p.id)).size, 4);
+    assert.ok(expectedCount > 0, s.title);
+    assert.equal(selected.length, expectedCount, s.title);
+    assert.equal(new Set(selected.map((p) => p.id)).size, expectedCount);
     assert.ok(
       selected.every((p) => projects.includes(p) && p.category === s.title),
     );

@@ -8,7 +8,7 @@ import { serviceNames } from "@/data/services";
 export const metadata: Metadata = {
   title: "Social Media Management & Channel Operations | HUGs Creative",
   description:
-    "Social media strategy, Facebook management, TikTok channel development, and marketing foundations for Kyoto Sushi, Verita, ChinHuei, Nam Duong Land, Lifehouse, and Wafaifo Hoi An.",
+    "Social media strategy, Facebook management, TikTok channel development, and marketing foundations for Kyoto Sushi, Verita, ChinHuei, Nam Duong Land, Lifehouse, Wafaifo Hoi An, Rau Ma Mix, S3 Spa, and Mai Wedding.",
 };
 export default function SocialMediaPage() {
   return (
@@ -37,8 +37,8 @@ export default function SocialMediaPage() {
         </h1>
         <p>
           From a clear marketing foundation to the day-to-day life of a brand.
-          Explore six collaborations across hospitality, dining, wellness,
-          interiors, and real estate.
+          Explore nine collaborations across hospitality, dining, beverage,
+          wellness, bridal, interiors, and real estate.
         </p>
         <div className="social-capabilities">
           <span>Marketing &amp; social strategy</span>

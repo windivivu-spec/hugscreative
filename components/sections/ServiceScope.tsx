@@ -64,7 +64,6 @@ export default function ServiceScope({
     y: number;
     horizontal: boolean;
     target?: number;
-    navStart: number;
     scrollStart: number;
     startChapter: number;
   } | null>(null);
@@ -82,6 +81,7 @@ export default function ServiceScope({
   const [swiping, setSwiping] = useState(false);
   const [warmedCount, setWarmedCount] = useState(0);
   const isInteractiveStage = animated || compactStage;
+  const activeService = services[active];
 
   useEffect(() => {
     if (!warmPreviews || !isInteractiveStage || warmedCount >= autoplayOrder.length)
@@ -93,7 +93,7 @@ export default function ServiceScope({
 
   useEffect(() => {
     const nav = chapterNav.current;
-    if (!nav || !compactStage) return;
+    if (!nav || !isInteractiveStage) return;
     const alignChapter = (behavior: ScrollBehavior) => {
       if (!window.matchMedia("(max-width: 767px)").matches) return;
       const button = nav.querySelector<HTMLElement>('[aria-current="step"]');
@@ -120,7 +120,7 @@ export default function ServiceScope({
     });
     observer.observe(nav);
     return () => observer.disconnect();
-  }, [active, compactStage]);
+  }, [active, isInteractiveStage]);
 
   const startCompactDrift = useCallback((scene: HTMLElement | undefined) => {
     if (!scene || !compactStageRef.current) return;
@@ -154,7 +154,6 @@ export default function ServiceScope({
       compactSettle.current?.kill();
       compactTransition.current?.kill();
       compactDrift.current?.kill();
-      chapterNav.current?.style.removeProperty("scroll-snap-type");
       gsap.set(scenes, { clearProps: "transform" });
       compactActiveRef.current = next;
       activeRef.current = next;
@@ -275,10 +274,14 @@ export default function ServiceScope({
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
     mm.add(
-      "(prefers-reduced-motion: no-preference) and (min-width: 1001px) and (min-height: 650px)",
-      () => {
+      {
+        desktop: "(prefers-reduced-motion: no-preference) and (min-width: 1001px) and (min-height: 650px)",
+        mobile: "(prefers-reduced-motion: no-preference) and (max-width: 767px) and (min-height: 550px)",
+      },
+      ({ conditions }) => {
         const node = root.current;
         if (!node) return;
+        const mobile = conditions?.mobile;
         node.classList.add("is-motion");
         setAnimated(true);
         let currentChapter = -1;
@@ -299,8 +302,8 @@ export default function ServiceScope({
               const chapterTime = time - index;
               const alreadyPlaying = playingChapter === index;
               const canPlay = serviceVisuals[index].some((media) => media.autoplaySrc) &&
-                chapterTime >= (alreadyPlaying ? 0.30 : 0.34) &&
-                chapterTime <= (alreadyPlaying ? 0.68 : 0.64);
+                (mobile || (chapterTime >= (alreadyPlaying ? 0.30 : 0.34) &&
+                  chapterTime <= (alreadyPlaying ? 0.68 : 0.64)));
               const nextPreview = canPlay ? index : null;
               if (nextPreview !== playingChapter) {
                 playingChapter = nextPreview;
@@ -338,6 +341,23 @@ export default function ServiceScope({
           });
           timeline.current = tl;
           scenes.forEach((scene, i) => {
+            if (mobile) {
+              const cards = scene.querySelectorAll(".floating-card");
+              const copy = scene.querySelector(".service-copy");
+              if (i > 0) {
+                tl.set(scene, { autoAlpha: 1 }, i);
+                tl.fromTo(cards,
+                  { x: (j) => (j % 2 ? 1 : -1) * 85, y: 35, scale: 0.88, opacity: 0 },
+                  { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.24, stagger: 0.012, ease: "none" }, i);
+                tl.fromTo(copy, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: "none" }, i);
+              }
+              if (i < scenes.length - 1) {
+                tl.to(cards, { x: (j) => (j % 2 ? 1 : -1) * 85, y: -35, scale: 0.88, opacity: 0, duration: 0.2, stagger: 0.01, ease: "none" }, i + 0.68);
+                tl.to(copy, { y: -16, opacity: 0, duration: 0.18, ease: "none" }, i + 0.68);
+                tl.set(scene, { autoAlpha: 0 }, i + 0.98);
+              }
+              return;
+            }
             const cards = scene.querySelectorAll(".floating-card");
             const copy = scene.querySelector(".service-copy");
             // Each chapter owns a separate interval. The previous scene is
@@ -420,7 +440,7 @@ export default function ServiceScope({
       },
     );
     mm.add(
-      "(prefers-reduced-motion: no-preference) and (max-width: 1000px), (prefers-reduced-motion: no-preference) and (min-width: 1001px) and (max-height: 649px)",
+      "(prefers-reduced-motion: no-preference) and (min-width: 768px) and (max-width: 1000px), (prefers-reduced-motion: no-preference) and (min-width: 1001px) and (max-height: 649px)",
       () => {
         const node = root.current;
         if (!node) return;
@@ -460,7 +480,6 @@ export default function ServiceScope({
           compactTransition.current?.kill();
           compactSettle.current?.kill();
           compactSettle.current = null;
-          chapterNav.current?.style.removeProperty("scroll-snap-type");
           compactTransition.current = null;
           compactDrift.current?.kill();
           compactDrift.current = null;
@@ -500,8 +519,7 @@ export default function ServiceScope({
   }, []);
 
   useEffect(() => {
-    if (!compactStage || autoPaused || touching || !inView || docHidden || selection ||
-      window.matchMedia("(max-width: 767px)").matches)
+    if (!compactStage || autoPaused || touching || !inView || docHidden || selection)
       return;
     const id = window.setTimeout(() => {
       transitionCompactScene(compactActiveRef.current + 1);
@@ -619,7 +637,6 @@ export default function ServiceScope({
           clearProps: "transform,translate,rotate,scale,opacity,visibility,filter",
         });
         tl.kill();
-        chapterNav.current?.style.removeProperty("scroll-snap-type");
         compactTransition.current = null;
         compactSettle.current = null;
         setPreviewChapter(chosen);
@@ -653,7 +670,6 @@ export default function ServiceScope({
       x: event.clientX,
       y: event.clientY,
       horizontal: false,
-      navStart: chapterNav.current?.scrollLeft ?? 0,
       scrollStart: window.scrollY,
       startChapter: mode === "compact" ? compactActiveRef.current : activeRef.current,
     };
@@ -730,19 +746,6 @@ export default function ServiceScope({
       tl.fromTo(nextCluster, { filter: "blur(14px)" }, { filter: "blur(0px)", duration: 0.44, ease: "none" }, 0.42);
       tl.fromTo(nextCards, { x: (j) => (j % 2 ? 1 : -1) * 120, y: (j) => (j < 3 ? -1 : 1) * 130, rotation: (j) => (j % 2 ? 18 : -18), scale: 0.72, opacity: 0 }, { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.4, stagger: 0.012, ease: "none" }, 0.42);
       tl.fromTo(nextCopy, { y: 32, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "none" }, 0.46);
-      const nav = chapterNav.current;
-      const targetButton = nav?.querySelectorAll<HTMLButtonElement>("button")[next];
-      if (nav && targetButton && window.matchMedia("(max-width: 767px)").matches) {
-        nav.style.scrollSnapType = "none";
-        const navRect = nav.getBoundingClientRect();
-        const targetScroll = nav.scrollLeft + targetButton.getBoundingClientRect().left - navRect.left -
-          (nav.clientWidth - targetButton.offsetWidth) / 2;
-        const maxScroll = nav.scrollWidth - nav.clientWidth;
-        const destination = Math.max(0, Math.min(maxScroll, targetScroll));
-        tl.eventCallback("onUpdate", () => {
-          nav.scrollLeft = gesture.navStart + (destination - gesture.navStart) * tl.progress();
-        });
-      }
       compactTransition.current = tl;
       gesture.target = next;
     }
@@ -831,6 +834,7 @@ export default function ServiceScope({
       >
         <div className="services-top">
           <SectionLabel index="02">WHAT WE DO</SectionLabel>
+          {animated && <span className="service-chapter-position">0{active + 1} <span>/ 06</span></span>}
           <span className="eyebrow muted">
             SIX DISCIPLINES. ONE PROJECT LEAD.
           </span>
@@ -882,7 +886,8 @@ export default function ServiceScope({
                 <span>/ 06</span>
               </span>
               <h2 aria-label={service.title}>{titles[i]}</h2>
-              <p>{service.description}</p>
+              <p className="service-description">{service.description}</p>
+              <p className="service-description-short">{service.mobileDescription}</p>
               <div className="service-tags">
                 {service.tags.map((tag) => (
                   <span key={tag}>{tag}</span>
@@ -911,10 +916,9 @@ export default function ServiceScope({
           </article>
         ))}
         <div className="services-bottom">
-          {compactStage && (
-            <p className="service-swipe-hint">
-              <span>SWIPE TO EXPLORE <Arrow direction="right" /></span>
-              <span className="service-chapter-position">0{active + 1} <span>/ 06</span></span>
+          {animated && (
+            <p className="service-scroll-hint">
+              <span>SCROLL TO EXPLORE <Arrow direction="down" /></span>
             </p>
           )}
           <nav
@@ -939,6 +943,18 @@ export default function ServiceScope({
               </button>
             ))}
           </nav>
+          {animated && (
+            <div className="service-mobile-actions">
+              <button className="text-link" type="button" onClick={() => onContact(activeService.title)}>
+                Discuss service <Arrow />
+              </button>
+              {activeService.workHref && (
+                <Link className="text-link" href={activeService.workHref}>
+                  View projects <Arrow />
+                </Link>
+              )}
+            </div>
+          )}
           <div className="services-bottom-meta">
             {isInteractiveStage && (
               <div
