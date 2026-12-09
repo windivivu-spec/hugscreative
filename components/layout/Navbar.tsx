@@ -6,6 +6,7 @@ const links = [
   ["Projects", "/work"],
   ["Services", "#services"],
   ["About", "#about"],
+  ["Insights", "/insights"],
   ["Contact", "#contact"],
 ];
 export default function Navbar({ onContact }: { onContact: () => void }) {
