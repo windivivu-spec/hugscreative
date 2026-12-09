@@ -62,9 +62,9 @@ export const guides: Guide[] = [
     title: "A video deliverables checklist for campaign handoffs",
     description:
       "Plan master edits, cutdowns, aspect ratios, captions, and source-file handoffs. Includes a sample delivery matrix for agency producers.",
-    projectId: "bvbank-mascot",
+    projectId: "acb-commercial",
     caseNote:
-      "In the BVBank mascot reveal, the character and animated type both carry the story. In a vertical adaptation of a film with this layout, review the reveal and each text frame at phone size. That will show which shots need a fresh layout. The portfolio film is the reference for this example.",
+      "The ACB corporate film traces the bank’s history. In the signing scene shown above, the two people and the English subtitle share one wide frame. If you were adapting this scene for a vertical cut, check whether both people need to stay in view and set the caption position for the new frame. For a short version of a film spanning several decades, choose one milestone that makes sense on its own.",
     servicePath: motionPath,
     serviceLabel: "Scope your video edits and motion graphics",
     sections: [
@@ -72,19 +72,19 @@ export const guides: Guide[] = [
         title: "Build a delivery matrix before editing",
         paragraphs: [
           "A video delivery matrix is a list of the files that need to be approved and handed over. Give each row one placement, runtime, aspect ratio, caption treatment and owner. Ask the media or web team to supply the final technical specification for its placement.",
-          "An illustrative matrix for one product launch might look like this. Each line represents a separate creative review, even when the videos share the same footage.",
+          "For a corporate campaign, one sample delivery matrix might look like this. Review each version in the format its audience will see.",
         ],
         checklist: [
-          "Landing page hero. 30 seconds, 16:9, with an accompanying caption file.",
-          "Vertical paid social. 15 seconds, 9:16, with readable on-screen copy and an early product reveal.",
-          "Vertical reminder. 6 seconds, 9:16, with one benefit and the campaign end card.",
+          "Website edit. 30 seconds, 16:9, with an accompanying caption file.",
+          "Vertical social cut. 15 seconds, 9:16, with one milestone and readable captions.",
+          "Vertical teaser. 6 seconds, 9:16, with one memorable shot and the campaign end card.",
         ],
       },
       {
         title: "Budget time for cutdowns and reframing",
         paragraphs: [
-          "Choose the sentence, product moment or action each shorter version must retain. A six-second reminder may need its own opening and end card to be understandable by itself.",
-          "Ask to review vertical versions separately. Cropping a wide frame can hide a product, push subtitles under interface controls, or leave too little room for the headline. Different placements also need a check of text size and safe areas.",
+          "Choose the line, action, or story beat each shorter version must retain. A six-second teaser may need its own opening and end card to make sense on its own.",
+          "Review vertical versions separately. Cropping a wide frame can cut someone out of a conversation or push subtitles under interface controls. Check text size and safe areas for each placement.",
         ],
       },
       {
@@ -104,27 +104,27 @@ export const guides: Guide[] = [
   },
   {
     slug: "food-beverage-key-visuals",
-    title: "How to design a key visual for a food or beverage launch",
+    title: "How to design key visuals for food and beverage campaigns",
     description:
-      "Plan a food or beverage campaign key visual around the product, one promise, and the placements it needs to fit. See how the Mr. Brown launch carried its idea across posters.",
-    projectId: "mr-brown",
+      "Design food and beverage campaign key visuals for seasonal promotions, social posts, and offers. See how BonPas kept its bakery anniversary artwork consistent across formats.",
+    projectId: "bonpas",
     caseNote:
-      "The Mr. Brown iced milk coffee launch has three energy-led posters and a fourth with a more relaxed mood. The coffee and pack anchor the series while the mood changes. Look at them in sequence and see which cues tell you the posters belong to the same launch.",
+      "BonPas Bakery & Cafe used butter yellow, soft pink, and chocolate brown across its 11th anniversary campaign. The Teacher’s Day artwork shown above leads with cake photography. The 11.11 promotions and partner vouchers shift the focus to offer details or the partner’s identity while keeping the campaign recognizable.",
     servicePath: designPath,
     serviceLabel: "Campaign graphic design for food and beverage",
     sections: [
       {
-        title: "Pick one thing the audience should remember",
+        title: "Decide what should catch the eye first",
         paragraphs: [
-          "A campaign key visual is the main composition that establishes a launch’s product hierarchy, message and visual cues. For food and beverage, decide whether that first impression should be taste, occasion, a new ingredient, or the offer itself.",
-          "Write the promise in one sentence and choose which visual evidence supports it. A chilled can and condensation can cue refreshment. A cross-section of a cake can show its filling. Select images and type based on the first detail a shopper needs to notice.",
+          "A campaign key visual establishes the main message, product hierarchy, and visual cues for a set of materials. Start by deciding what a shopper needs to recognize first, whether that’s a seasonal cake, a celebration, or a limited-time offer.",
+          "Make that element the focus of the layout. A cake promotion can give the product photo most of the space and use the occasion as the headline. An offer tile might lead with the deal and show the products included underneath.",
         ],
       },
       {
-        title: "Separate the constants from the variables",
+        title: "Set rules for the variations",
         paragraphs: [
-          "Choose what should survive every adaptation. That might be the scale of the pack, a background color, a type treatment, or a consistent relationship between the product and the headline.",
-          "Give the variable elements a job. A headline can change with the occasion. The layout can move an offer to the foreground for retail. A new image crop can suit a narrow story placement while keeping the pack identifiable.",
+          "Choose two or three visual cues that should carry across the series, such as the palette, the headline treatment, or the way product photos are framed.",
+          "Then decide what changes by placement. A social post can showcase the seasonal product. A retail sign may need a prominent price. A partner voucher needs space for a second logo, the redemption terms, and the end date.",
         ],
       },
       {

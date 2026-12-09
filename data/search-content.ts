@@ -109,7 +109,7 @@ export const designPage: ServicePage = {
     { href: agencyPath, label: "Creative production for U.S. agencies" },
     {
       href: "/insights/food-beverage-key-visuals",
-      label: "Design a key visual for a food or beverage launch",
+      label: "Design key visuals for food and beverage campaigns",
     },
   ],
   sections: [
