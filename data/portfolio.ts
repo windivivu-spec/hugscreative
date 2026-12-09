@@ -24,9 +24,12 @@ export function groupProjectsByYear(collection: Project[]) {
 }
 
 const featured = [
+  "son-pacamara",
+  "mr-brown",
+  "chin-su",
+  "bonpas",
   "kem-trang-tien",
   "vinamilk",
-  "bonpas",
   "gennest",
   "acb-commercial",
   "bvbank-commercial",

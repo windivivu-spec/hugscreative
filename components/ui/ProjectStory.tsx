@@ -84,11 +84,15 @@ export function ShowcaseCaption({
 }
 
 export function ProjectGallery({ project }: { project: Project }) {
+  const aspectRatio = project.galleryAspectRatio ?? project.imageAspectRatio;
   return (
     <div className={`detail-gallery${project.demo ? "" : " showcase-gallery"}`}>
       {project.gallery.map((src, i) => (
         <figure key={src}>
-          <div className="gallery-image" style={project.galleryFit === "contain" && project.imageAspectRatio ? { aspectRatio: project.imageAspectRatio } : undefined}>
+          <div
+            className="gallery-image"
+            style={project.galleryFit === "contain" && aspectRatio ? { aspectRatio } : undefined}
+          >
             <Image
               src={src}
               alt={

@@ -17,6 +17,7 @@ export type Project = {
   image: string;
   imageAspectRatio?: number;
   galleryFit?: "contain";
+  galleryAspectRatio?: number;
   alt: string;
   color: string;
   description: string;
@@ -53,13 +54,13 @@ export const socialProjects = projects.filter(
 const selectedIds = [
   "kyoto-sushi",
   "acb-commercial",
-  "kem-trang-tien",
+  "vinamilk",
   "chinhuei",
   "acbs-commercial",
-  "vinamilk",
+  "son-pacamara",
   "bvbank-commercial",
   "xe-tot",
-  "yen-thien-viet",
+  "bonpas",
 ];
 export const selectedProjects = selectedIds.map((id) => {
   const project = projects.find((p) => p.id === id);

@@ -49,8 +49,15 @@ export default async function CaseStudy({
   const next = collection[(collection.indexOf(p) + 1) % collection.length];
   const service = services.find((service) => service.title === p.category)!;
   const back = `/work#${service.slug}`;
+  const portraitShowcase =
+    !p.demo &&
+    p.galleryFit === "contain" &&
+    p.imageAspectRatio !== undefined &&
+    p.imageAspectRatio < 1;
   return (
-    <main className={`case-page${p.demo ? "" : " client-case"}`}>
+    <main
+      className={`case-page${p.demo ? "" : " client-case"}${portraitShowcase ? " case-page-portrait" : ""}`}
+    >
       <header className="detail-toolbar">
         <Link href="/" className="wordmark" aria-label="HUGs Creative home">
           <img
@@ -110,7 +117,10 @@ export default async function CaseStudy({
         </div>
       ) : (
         <figure className="showcase-lead">
-          <div className={`detail-feature${p.demo ? "" : " showcase-feature"}`}>
+          <div
+            className="detail-feature showcase-feature"
+            style={portraitShowcase ? { aspectRatio: p.imageAspectRatio } : undefined}
+          >
             <Image
               src={p.image}
               alt={p.alt}

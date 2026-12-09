@@ -46,7 +46,7 @@ export const serviceVisuals: ServiceVisual[][] = [
     visual("bonpas"),
     visual("yen-thien-viet"),
     visual("gennest"),
-    visual("bonpas", "/media/Picture%20/BonPas/5.webp"),
+    visual("mr-brown", "/media/showcase/mr-brown/unlimited-energy.webp"),
   ],
   [
     visual("golden-angel-illustration"),

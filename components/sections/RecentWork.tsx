@@ -17,15 +17,18 @@ const findProject = (id: string) => {
 
 const featured = findProject("bvbank-commercial");
 const secondVideo = findProject("acb-commercial");
+const chinSu = findProject("chin-su");
+const bonpas = findProject("bonpas");
+const sonPacamara = findProject("son-pacamara");
 const graphicProjects = [
-  { project: findProject("kem-trang-tien"), width: 2000, height: 2000 },
-  { project: findProject("vinamilk"), width: 2000, height: 2000 },
-  { project: findProject("bonpas"), width: 1254, height: 1254 },
-  { project: findProject("gennest"), width: 1080, height: 1080 },
-  { project: findProject("yen-thien-viet"), width: 1080, height: 1080, desktopOnly: true },
-  { project: findProject("oishi-kettle-pop"), width: 1080, height: 1350, desktopOnly: true },
-  { project: findProject("oishi-kettle-pop"), image: "/media/showcase/oishi-kettle-pop/2.webp", width: 1080, height: 1350, desktopOnly: true },
-  { project: findProject("bonpas"), image: "/media/Picture%20/BonPas/3.webp", width: 1534, height: 1920, desktopOnly: true },
+  { project: chinSu, width: 1122, height: 1402 },
+  { project: bonpas, width: 1254, height: 1254 },
+  { project: sonPacamara, width: 1024, height: 1536 },
+  { project: sonPacamara, image: "/media/showcase/son-pacamara/lang-biang.webp", width: 1254, height: 1254 },
+  { project: bonpas, image: "/media/Picture%20/BonPas/3.webp", width: 1534, height: 1920 },
+  { project: sonPacamara, image: "/media/showcase/son-pacamara/typica.webp", width: 1254, height: 1254 },
+  { project: sonPacamara, image: "/media/showcase/son-pacamara/heirloom.webp", width: 1254, height: 1254 },
+  { project: bonpas, image: "/media/Picture%20/BonPas/5.webp", width: 1080, height: 1348 },
 ];
 
 export default function RecentWork() {
@@ -188,8 +191,8 @@ export default function RecentWork() {
         <div className="recent-work-track">
           {[true, false, true].map((duplicate, index) => (
             <div className="recent-work-group" key={index} aria-hidden={duplicate || undefined}>
-              {graphicProjects.map(({ project, width, height, image, desktopOnly }, imageIndex) => (
-                <article key={`${project.id}-${imageIndex}`} className={`recent-work-project${desktopOnly ? " recent-work-desktop-item" : ""}`} style={{ "--recent-ratio": width / height } as CSSProperties}>
+              {graphicProjects.map(({ project, width, height, image }) => (
+                <article key={image ?? project.image} className="recent-work-project" style={{ "--recent-ratio": width / height } as CSSProperties}>
                   <Link href={`/work/${project.id}`} className="recent-work-project-link" tabIndex={duplicate ? -1 : undefined}>
                     <div className="recent-work-card">
                       <div className="recent-work-media">

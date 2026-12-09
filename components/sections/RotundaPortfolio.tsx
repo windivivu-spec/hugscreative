@@ -13,6 +13,14 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import VideoPreview from "@/components/ui/VideoPreview";
 import GlassButton from "@/components/ui/GlassButton";
 import { services } from "@/data/services";
+
+const cardArtwork: Partial<Record<string, Pick<Project, "image" | "alt">>> = {
+  "son-pacamara": {
+    image: "/media/showcase/son-pacamara/lang-biang.webp",
+    alt: "Sơn Pacamara Lang Biang Filter Bean Christmas 2026 poster",
+  },
+};
+
 export type OpenProject = (project: Project, rect?: DOMRect) => void;
 export default function RotundaPortfolio({
   onOpen,
@@ -413,8 +421,8 @@ export default function RotundaPortfolio({
                     }}
                   >
                     <Image
-                      src={project.image}
-                      alt={project.alt}
+                      src={cardArtwork[project.id]?.image ?? project.image}
+                      alt={cardArtwork[project.id]?.alt ?? project.alt}
                       fill
                       sizes="(max-width: 767px) 52vw, 430px"
                       draggable={false}
