@@ -79,6 +79,12 @@
   margin-top: 28px;
   min-height: 52px;
 }
+.projects-intro-copy > .text-link {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 10px;
+}
 .button-count {
   font-size: 10px;
   opacity: 0.8;

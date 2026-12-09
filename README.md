@@ -43,3 +43,9 @@ The mockup’s form reviews and downloads a brief locally. Email delivery code i
 Append `?debug=1` for the development panel. Reduced motion disables the hero scroll effects, preview transitions, and automatic portfolio rotation. The service list and process remain in normal document flow.
 
 Production deployment and live email delivery require separate verification.
+
+## Search visibility
+
+Vercel production builds use the canonical origin `https://www.hugscreative.com` and allow indexing. Vercel preview and development builds emit `noindex`. On other hosts, set `SITE_PUBLISHED=true` on the live deployment. `SITE_URL` can still configure a contact-form origin. The sitemap lists canonical pages and completed portfolio entries, with draft entries omitted from the sitemap and marked `noindex` on their pages.
+
+The U.S. agency page, service pages, and Insights guides use `data/search-content.ts` and `data/guides.ts`. Update the project database for case metadata and curated project links. The contact API emits a `project_brief_sent` log event after the delivery provider confirms receipt. It records the page section and a coarse target-market label, without storing contact details in the event.

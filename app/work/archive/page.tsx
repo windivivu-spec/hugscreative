@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import WorkShell from "@/components/layout/WorkShell";
 import WorkArchive from "@/components/sections/WorkArchive";
@@ -6,12 +6,12 @@ import { projectServices, groupProjectsByYear } from "@/data/portfolio";
 import { projects } from "@/data/projects";
 import { Arrow } from "@/components/ui/Icons";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Project Archive | HUGs Creative",
   description:
     "The HUGs Creative project archive. Browse every project by discipline and year, from graphic design and motion to websites, social media, and event photography.",
-  alternates: { canonical: "/work/archive" },
-};
+  path: "/work/archive",
+});
 
 export default async function ArchivePage({
   searchParams,

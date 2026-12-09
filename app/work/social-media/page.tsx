@@ -1,15 +1,16 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import WorkArchive from "@/components/sections/WorkArchive";
 import CaseStudyContact from "@/components/ui/CaseStudyContact";
 import { Arrow } from "@/components/ui/Icons";
 import { serviceNames } from "@/data/services";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/work/social-media",
   title: "Social Media Management & Channel Operations | HUGs Creative",
   description:
     "Social media strategy, Facebook management, TikTok channel development, and marketing foundations for Kyoto Sushi, Verita, ChinHuei, Nam Duong Land, Lifehouse, Wafaifo Hoi An, Rau Ma Mix, S3 Spa, and Mai Wedding.",
-};
+});
 export default function SocialMediaPage() {
   return (
     <main className="portfolio-page">

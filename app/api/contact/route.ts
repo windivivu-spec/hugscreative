@@ -14,6 +14,24 @@ export async function GET() {
   );
 }
 const attempts = new Map<string, { count: number; expires: number }>();
+
+function sentResponse(request: Request, market: string) {
+  const referer = request.headers.get("referer");
+  const page = referer && URL.canParse(referer) ? new URL(referer) : null;
+  const path = page?.origin === request.headers.get("origin") ? page?.pathname : undefined;
+  const section = path === "/us-agency-partner" ? "agency"
+    : path?.startsWith("/services/") ? "service"
+    : path?.startsWith("/insights/") ? "insight"
+    : path?.startsWith("/work") ? "portfolio"
+    : path === "/" ? "home" : "other";
+  console.info(JSON.stringify({
+    event: "project_brief_sent",
+    section,
+    targetMarket: /^(?:united states(?: of america)?|u\.?s\.?a?\.?)$/i.test(market) ? "US" : "unspecified_or_other",
+  }));
+  return Response.json({ sent: true });
+}
+
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   const allowed = new Set([
@@ -117,7 +135,7 @@ export async function POST(request: Request) {
       });
       if (!response.ok || typeof (await response.json()).id !== "string")
         throw new Error("Unconfirmed provider response");
-      return Response.json({ sent: true });
+      return sentResponse(request, value.market);
     } catch {
       return Response.json(
         { error: "We couldn’t confirm sending. Please try again or contact us by email." },
@@ -181,7 +199,7 @@ export async function POST(request: Request) {
         console.error("Contact email delivery failed", error);
       }
     }
-    return Response.json({ sent: true });
+    return sentResponse(request, value.market);
   } catch {
     return Response.json(
       {

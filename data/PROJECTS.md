@@ -15,6 +15,8 @@ Each object in `projects` is one project:
 - `videos`: full source, lightweight `previewSrc`, poster and landscape/portrait orientation.
 - `contentStatus`: `supplied` for approved/supplied copy, `draft` for copy to revise. `editorNotes` are internal and are not shown on the website.
 - `references`: optional source links displayed below the introduction. Website links are shown only when `contentStatus` is `supplied`; confirm the links and content before setting that status.
+- `seoTitle` and `seoDescription`: optional descriptive case heading and search snippet focused on the work shown.
+- `relatedProjectIds`: up to two curated project slugs. Select completed work in the same category and keep visual studies separate from client work. Without this field, the case page looks for completed projects in the same category and industry.
 
 Use `/media/...` paths, without `public`. Spaces and Vietnamese characters must be URL-encoded. The current `Picture ` folder has a trailing space, so its URL starts `/media/Picture%20/`. Original source folders are preserved.
 

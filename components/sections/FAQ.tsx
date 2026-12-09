@@ -1,4 +1,6 @@
 import { site } from "@/data/site";
+import Link from "next/link";
+import { agencyPath } from "@/data/search-content";
 import SectionLabel from "@/components/ui/SectionLabel";
 const items = [
   [
@@ -49,6 +51,9 @@ export default function FAQ({ standalone = false }: { standalone?: boolean }) {
               <span aria-hidden="true" className="faq-toggle" />
             </summary>
             <p>{a}</p>
+              {q === "How do you coordinate with U.S. clients?" && (
+                <p><Link className="text-link" href={agencyPath}>Creative production for U.S. agencies</Link></p>
+              )}
           </details>
         ))}
       </div>

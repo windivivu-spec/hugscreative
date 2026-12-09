@@ -34,6 +34,9 @@ export type Project = {
   contentStatus?: "draft" | "supplied";
   yearStatus?: string;
   editorNotes?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  relatedProjectIds?: string[];
   references?: { title: string; url: string }[];
   fit?: "cover" | "contain";
 };

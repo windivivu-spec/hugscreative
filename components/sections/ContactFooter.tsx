@@ -285,9 +285,11 @@ export default function ContactFooter({
             <span className="footer-copyright">
               © 2026 HUGs Creative · Born in Da Nang.
             </span>
-            <Link className="footer-legal" href="/privacy">
-              Privacy notice
-            </Link>
+            <nav className="footer-bottom-links" aria-label="Studio links">
+              <Link className="footer-legal" href="/us-agency-partner">For agencies</Link>
+              <Link className="footer-legal" href="/insights">Insights</Link>
+              <Link className="footer-legal" href="/privacy">Privacy notice</Link>
+            </nav>
             <a className="footer-top-btn" href="#home">
               <span>Back to top</span>
               <Arrow direction="up" />

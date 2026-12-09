@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import FAQ from "@/components/sections/FAQ";
 import GlassButton from "@/components/ui/GlassButton";
 import { Arrow } from "@/components/ui/Icons";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Common Questions | HUGs Creative",
   description:
     "Find out what to share in your brief, how we scope projects, and where we cover events.",
-  alternates: { canonical: "/faq" },
-};
+  path: "/faq",
+});
 
 export default function FAQPage() {
   return (

@@ -4250,6 +4250,17 @@ body {
   color: var(--muted);
   font-size: 12px;
 }
+.case-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 26px;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 0;
+  margin-top: 36px;
+}
+.case-related h2 { flex-basis: 100%; font-size: 1.15rem; }
+.case-related .text-link { min-height: 44px; line-height: 1.4; }
 .case-cta {
   margin-top: 55px;
   padding: 45px 0;
@@ -6608,6 +6619,7 @@ html[data-preloader="done"] .hero-image {
   text-transform: uppercase;
   color: var(--muted);
 }
+.footer-bottom-links { display: flex; flex-wrap: wrap; column-gap: 10px; }
 .footer-legal {
   display: inline-flex;
   align-items: center;

@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
+import { agencyPath, servicePageByName } from "@/data/search-content";
 import WorkShell from "@/components/layout/WorkShell";
 import ProjectCard from "@/components/ui/ProjectCard";
 import ProjectReveal from "@/components/ui/ProjectReveal";
@@ -12,12 +14,12 @@ import {
 } from "@/data/portfolio";
 import { projects } from "@/data/projects";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Projects | HUGs Creative",
   description:
     "Explore HUGs Creative projects across graphic design, illustration, video and motion, website design, social media, and event photography. Browse selected work or the complete archive by year.",
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
@@ -39,6 +41,7 @@ export default function WorkPage() {
               View all projects{" "}
               <span className="button-count">{projects.length}</span>
             </GlassButton>
+            <Link className="text-link" href={agencyPath}>Production for U.S. agencies <Arrow /></Link>
           </div>
         </div>
         <div className="projects-intro-bottom">
@@ -78,6 +81,11 @@ export default function WorkPage() {
               <span>
                 A selection of recent {service.shortTitle.toLowerCase()} work.
               </span>
+              {servicePageByName.has(service.title) && (
+                <Link className="text-link" href={servicePageByName.get(service.title)!.path}>
+                  {servicePageByName.get(service.title)!.title} <Arrow />
+                </Link>
+              )}
               <GlassButton
                 className="project-view-all"
                 href={archiveHref(service.slug)}
